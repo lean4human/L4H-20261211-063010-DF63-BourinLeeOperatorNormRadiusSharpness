@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero radius and zero error are outside the question. The target therefore does not require exact equality with the upper bound.",
+      "clause": "positive-radius-and-error",
+      "conclusion": "Each positive pair demands witnesses for a lower bound within the chosen error of the additive-radius upper bound.",
+      "definitions": "The radius measures containment of the complex spectrum. The epsilon in this question is an additive tolerance in the norm inequality.",
+      "dependencies": "Read the opening sentence of Question Two dot Five together with its final sentence and the displayed inequality on printed page five.",
+      "hypotheses": "Both inputs must be strictly positive. The two Lean implications express the same restrictions on the arbitrary real inputs.",
+      "nonvacuity": "Positive radii and positive errors form a nonempty domain, and arbitrarily small positive errors remain permissible for each fixed positive radius.",
+      "quantifiers": "The source fixes arbitrary positive radius and error before choosing any matrix data. Lean universally quantifies both real numbers before the existential witnesses.",
+      "scope_and_credit": "Bourin and Lee chose these parameters in Question Two dot Five. This review fixes the index at zero as asked in their final sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size zero is excluded. Sizes one and two are allowed candidates, and the statement does not demand a witness in every size.",
+      "clause": "finite-complex-witnesses",
+      "conclusion": "The existential data describe a single candidate positive block completion and a disk for its off-diagonal block.",
+      "definitions": "Mathlib matrices indexed on both axes by Fin of the chosen size represent precisely the finite square matrices in the source.",
+      "dependencies": "Question Two dot Five lets the reader choose a sufficiently large size, and Corollary Two dot Four uses a freely chosen disk center.",
+      "hypotheses": "The size is at least one, all three matrices have that common size, and the center is a complex scalar available to their spectral condition.",
+      "nonvacuity": "The finite witness domains contain matrices and centers for each positive size. The norm lower bound remains a separate condition on the witnesses.",
+      "quantifiers": "For each admitted real pair, one may choose a positive size, a complex center, and three complex square matrices of that size.",
+      "scope_and_credit": "Bourin and Lee ask for existence in finite complex matrix spaces. No additional size restriction or prescribed center is imported.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The block construction works for every positive size and allows a zero or singular off-diagonal block.",
+      "clause": "block-and-adjoint",
+      "conclusion": "Lean names the same assembled square block that appears in both the positivity condition and the norm inequality.",
+      "definitions": "The top-left and bottom-right blocks are the two diagonal witnesses. The lower-left block is the conjugate transpose of the upper-right witness.",
+      "dependencies": "Question Two dot Five displays this block order. Mathlib fromBlocks and conjTranspose realize that order and the complex adjoint.",
+      "hypotheses": "The shared finite size makes both block rows and columns compatible. No separate Hermitian assumption is imposed on the off-diagonal block.",
+      "nonvacuity": "The block expression exists for every conforming triple. Positivity and the sharpness inequality still select the admissible triples.",
+      "quantifiers": "The block is determined by the chosen three matrices. It is not another free witness.",
+      "scope_and_credit": "The assembly follows the displayed block matrix in Bourin and Lee’s original question and its operator norm restatement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and scalar matrices satisfy normality. Invertibility, distinct singular values and a simple spectrum are not required.",
+      "clause": "off-diagonal-normality",
+      "conclusion": "The same normal matrix appears in the spectral containment clause and in the upper-right corner of the positive block.",
+      "definitions": "A complex matrix is normal exactly when it commutes with its conjugate transpose. Lean uses standard matrix multiplication for this equality.",
+      "dependencies": "The source names normality in both Corollary Two dot Four and Question Two dot Five. The frozen definition expands it by the adjoint identity.",
+      "hypotheses": "The equality imposes normality on the off-diagonal block. The two diagonal witnesses are subject to positivity through the whole block.",
+      "nonvacuity": "Normal complex matrices exist in every allowed size. Normality by itself leaves the near-sharp norm inequality to be satisfied.",
+      "quantifiers": "Normality is checked on the specific off-diagonal matrix chosen for each radius and error pair.",
+      "scope_and_credit": "This is the normality assumption in the Bourin and Lee radius question. The Hayashi implication and Conjecture Three dot Three have different roles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Spectral points on the disk boundary are admitted. The question imposes neither a smallest enclosing disk nor equality of any distance with the radius.",
+      "clause": "closed-spectral-disk",
+      "conclusion": "The pointwise distance bound in Lean is exactly containment in the closed disk described in the manuscript.",
+      "definitions": "The complex algebra spectrum of a finite complex matrix consists of its eigenvalues. The norm of a complex difference is its ordinary modulus.",
+      "dependencies": "The proof of Corollary Two dot Four uses an arbitrary disk center and a non-strict bound on the shifted normal matrix, consistent with a closed disk.",
+      "hypotheses": "The permitted spectral disk has the prescribed positive radius and an existential complex center. Containment of the whole spectrum is required.",
+      "nonvacuity": "A positive-size complex matrix has spectral values. This clause constrains those values and still permits matrices with only one spectral value.",
+      "quantifiers": "Every complex spectral value of the chosen normal matrix obeys the constraint with the same center and the same input radius.",
+      "scope_and_credit": "Bourin and Lee constrain the spectrum in a disk of radius fixed by the input. The numerical-range inradius elsewhere in the paper is a different quantity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Semidefinite positivity admits zero eigenvalues and singular blocks. Positive definiteness is not needed.",
+      "clause": "block-positive-semidefinite",
+      "conclusion": "The diagonal sum is also positive semidefinite, so it and the full block are eligible for the largest-eigenvalue to operator-norm correspondence.",
+      "definitions": "Positive semidefiniteness of a complex matrix includes Hermitian symmetry and a nonnegative quadratic form, as represented by Mathlib PosSemidef.",
+      "dependencies": "The term positive block matrix in Question Two dot Five and Corollary Three dot One has the semidefinite meaning used in the paper.",
+      "hypotheses": "The full assembled matrix is positive semidefinite. Its two diagonal blocks are positive semidefinite as principal compressions.",
+      "nonvacuity": "Positive semidefinite blocks exist even for the fixed positive-parameter domain. The existence of a block with near-sharp gain remains the question.",
+      "quantifiers": "Positivity is required of the same block built from the matrix witnesses for the chosen positive real pair.",
+      "scope_and_credit": "The positivity assumption is from Bourin and Lee and applies to the full block, with diagonal positivity following automatically.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conversion also holds for singular or zero matrices and when the largest eigenvalue has multiplicity greater than one.",
+      "clause": "euclidean-operator-norm",
+      "conclusion": "At index zero the eigenvalues in the source are the two largest ones. Replacing those two eigenvalues by the displayed matrix norms preserves the inequality.",
+      "definitions": "The matrix norm comes from the Euclidean vector norm. For each positive semidefinite matrix this operator norm is its largest eigenvalue.",
+      "dependencies": "The paper identifies the operator norm on page one, orders Hermitian eigenvalues on page three, and makes the index-zero norm restatement on page six.",
+      "hypotheses": "The block is positive semidefinite by the witness condition, and its diagonal sum is positive semidefinite by principal compression and addition.",
+      "nonvacuity": "The operator norm is defined for every matrix in the finite witness domains. The semidefinite hypotheses assure the spectral interpretation on all proposed witnesses.",
+      "quantifiers": "The same Euclidean operator norm is applied to each of the two square matrices in the inequality, in their respective finite dimensions.",
+      "scope_and_credit": "The Euclidean operator norm is the norm of the Bourin and Lee subquestion. Frobenius norms and other Schatten exponents are outside this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive error allows approximation of the sharp upper bound. The comparison is inclusive at the proposed lower threshold and asks for no attained sharp equality.",
+      "clause": "sharpness-lower-bound",
+      "conclusion": "The source asks for the block norm to be at least the diagonal sum norm plus the radius minus the error. Lean writes the same comparison with its sides exchanged.",
+      "definitions": "On these positive semidefinite matrices, each Euclidean operator norm equals the first eigenvalue in the source’s descending order.",
+      "dependencies": "The displayed lower inequality in Question Two dot Five specializes at index zero. Corollary Three dot One gives the companion universal upper inequality.",
+      "hypotheses": "The chosen matrices must satisfy normality, closed spectral disk containment and block positivity in the same existential instance as this comparison.",
+      "nonvacuity": "The quantifiers include errors smaller than the radius. For such errors the comparison demands a positive gain of at least the radius minus the error.",
+      "quantifiers": "For every positive radius and positive error, the selected witnesses must satisfy this single norm comparison corresponding to index zero.",
+      "scope_and_credit": "The last sentence of Question Two dot Five and the paragraph after Corollary Three dot One are the same question posed by Bourin and Lee.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce8dc333e37cedc1626b85e0695de318c569005d2f889f163180a26f0634f0b0",
+  "repository": "lean4human/L4H-20261211-063010-DF63-BourinLeeOperatorNormRadiusSharpness",
+  "reviewer_operation": "site-review-dbfLCsCT6fxqH58W58OGZe3aIi_rz66in0fS67KfK4U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question Two dot Five on printed page five explicitly asks whether its sharpness inequality holds at index zero after asking about some admissible index. Its preceding sentence supplies both arbitrary positive parameters, the choice of finite dimension and a normal block with spectrum in a disk, and positivity of the full block. The proof of Corollary Two dot Four identifies the disk center as a complex scalar and uses a non-strict radius bound. The definitions of operator norm and descending eigenvalue order, together with the positivity of the block and diagonal sum, give the two norm terms at index zero. The paragraph immediately after Corollary Three dot One on printed page six confirms the same sharpness question. The frozen target accounts for each of these conditions and retains the lower comparison with a positive tolerance while the corollary supplies the upper bound.",
+  "source_digest": "8e9a06a08bab420df0a528959aef0b7a67b4f5f77753d3830b9bb03fa1640d27",
+  "target_id": "proposition"
+}
