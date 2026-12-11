@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $r>0$ and $\\varepsilon>0$",
+      "id": "positive-radius-and-error",
+      "lean_fragment": "∀ r ε : ℝ, 0 < r → 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a positive integer $n$, a center $c\\in\\mathbb C$, and matrices $A,B,N\\in M_n(\\mathbb C)$",
+      "id": "finite-complex-witnesses",
+      "lean_fragment": "∃ n : ℕ, 1 ≤ n ∧\n      ∃ (center : ℂ) (A B N : Matrix (Fin n) (Fin n) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the block matrix\n$$\nM=\\begin{bmatrix} A & N \\\\ N^* & B \\end{bmatrix}\n$$",
+      "id": "block-and-adjoint",
+      "lean_fragment": "let block := Matrix.fromBlocks A N (Matrix.conjTranspose N) B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$N^*$ is the conjugate transpose, and normality means $NN^*=N^*N$.",
+      "id": "off-diagonal-normality",
+      "lean_fragment": "N * Matrix.conjTranspose N = Matrix.conjTranspose N * N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "its spectrum is contained in the closed disc $\\{z\\in\\mathbb C: |z-c|\\le r\\}$",
+      "id": "closed-spectral-disk",
+      "lean_fragment": "(∀ z ∈ spectrum ℂ N, ‖z - center‖ ≤ r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the block matrix\n$$\nM=\\begin{bmatrix} A & N \\\\ N^* & B \\end{bmatrix}\n$$\nis positive semidefinite, and",
+      "id": "block-positive-semidefinite",
+      "lean_fragment": "block.PosSemidef ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The norm $\\|\\cdot\\|_\\infty$ is the operator norm induced by the Euclidean norm. The block matrix and its diagonal sum $A+B$ are positive semidefinite, so their operator norms are their largest eigenvalues.",
+      "id": "euclidean-operator-norm",
+      "lean_fragment": "open scoped Matrix.Norms.L2Operator ComplexOrder",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\|M\\|_\\infty \\ge \\|A+B\\|_\\infty+r-\\varepsilon \\, ?\n$$",
+      "id": "sharpness-lower-bound",
+      "lean_fragment": "‖A + B‖ + r - ε ≤ ‖block‖",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a146c5e4d2ce098e6bc052425a9d594231444870",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the question for the largest eigenvalues. For each positive radius and tolerance, it asks for finite complex matrices satisfying normality, closed spectral disk containment and positive semidefiniteness, whose norm gain is at least the radius less the tolerance.",
+      "credit": "Jean-Christophe Bourin and Eun-Young Lee posed this subquestion in the last sentence of Question Two dot Five and restated it after Corollary Three dot One of their first arXiv version from 2021. They also proved the upper bound in that corollary.",
+      "motivation": "Bourin and Lee bound the operator norm of a positive semidefinite block matrix by the norm of its diagonal sum plus a prescribed radius of a disk containing the spectrum of the normal off-diagonal block. They ask whether the gain can approach the whole radius within every positive tolerance.",
+      "statement": "For every $r>0$ and $\\varepsilon>0$, do there exist a positive integer $n$, a center $c\\in\\mathbb C$, and matrices $A,B,N\\in M_n(\\mathbb C)$ such that $N$ is normal, its spectrum is contained in the closed disc $\\{z\\in\\mathbb C: |z-c|\\le r\\}$, the block matrix\n$$\nM=\\begin{bmatrix} A & N \\\\ N^* & B \\end{bmatrix}\n$$\nis positive semidefinite, and\n$$\n\\|M\\|_\\infty \\ge \\|A+B\\|_\\infty+r-\\varepsilon \\, ?\n$$",
+      "title": "Is the radius term sharp in the Bourin–Lee operator norm bound?"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定最大特征值这一子问。对每个正半径和正误差，目标要求存在有限阶复矩阵，使非对角块正规且其谱落在闭圆盘内，完整分块矩阵半正定，范数增益至少达到半径减去误差。",
+      "credit": "Jean-Christophe Bourin 与 Eun-Young Lee 在二零二一年上传的 arXiv 第一版中，于问题二点五末句提出本子问，并在推论三点一之后用算子范数重述。该推论中的上界也由两位作者证明。",
+      "motivation": "Bourin 与 Lee 证明，正半定分块矩阵的算子范数至多等于对角块之和的算子范数加上给定的谱圆盘半径。他们询问，当非对角块正规时，范数增益能否在任意正误差内逼近整个半径。",
+      "statement": "任取 $r>0$ 和 $\\varepsilon>0$。是否存在正整数 $n$、圆心 $c\\in\\mathbb C$ 及矩阵 $A,B,N\\in M_n(\\mathbb C)$，使得 $N$ 正规，其谱包含在闭圆盘 $\\{z\\in\\mathbb C: |z-c|\\le r\\}$ 内，分块矩阵\n$$\nM=\\begin{bmatrix} A & N \\\\ N^* & B \\end{bmatrix}\n$$\n半正定，并且满足\n$$\n\\|M\\|_\\infty \\ge \\|A+B\\|_\\infty+r-\\varepsilon \\, ?\n$$",
+      "title": "Bourin–Lee 算子范数上界中的半径项是否尖锐？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-063010-DF63-BourinLeeOperatorNormRadiusSharpness",
+  "review_scope": {
+    "boundary_cases": "Zero radius, zero error and zero dimension are excluded. Boundary spectral points and singular positive semidefinite blocks are allowed. Neither a minimal disk nor attainment at zero error is required.",
+    "correspondence": {
+      "conclusion": "The operator norm of the assembled block must be at least the operator norm of the diagonal sum plus the radius minus the error.",
+      "correspondence": "At index zero both eigenvalue indices are one in the paper. The block and its diagonal sum are positive semidefinite, so their largest eigenvalues equal their Euclidean operator norms. Lean writes the lower bound with the smaller side first.",
+      "definitions": "Matrices act on finite-dimensional complex Euclidean spaces. The opposite off-diagonal block is the conjugate transpose. Normality is commutation with that adjoint, and the algebra spectrum gives the complex eigenvalues of the chosen matrix.",
+      "hypotheses": "The real radius and error are both positive. One chooses a positive dimension, a complex center and a normal off-diagonal block whose spectrum lies in the closed disk of that radius. The full block must be positive semidefinite.",
+      "reviewer": "site-review-dbfLCsCT6fxqH58W58OGZe3aIi_rz66in0fS67KfK4U",
+      "scope": "The reviewed proposition is the independently asked largest-eigenvalue subquestion. Its witness also works for the preceding question that allows the comparison index to vary. The later essentially Hermitian conjecture is a separate statement.",
+      "source_statement": "The last sentence of Question Two dot Five on printed page five specializes the preceding sharpness question to index zero. The paragraph following Corollary Three dot One on printed page six repeats that question in operator norm."
+    },
+    "dependencies": "The target imports Mathlib and explicitly uses its Euclidean operator norm scope. The paper defines the norm, gives the eigenvalue ordering and spectral disk bound, and poses the sharpness question separately from the proved upper bound.",
+    "domains": "The parameters are real. The positive natural dimension indexes all three square matrices over the complex numbers using the same finite index type, and the spectral containment is over the complex field.",
+    "nonvacuity": "The range includes positive errors smaller than the radius for every positive radius, so the conclusion demands genuine positive norm gains arbitrarily close to the radius.",
+    "preparer": "site-publication-a146c5e4d2ce098e6bc052425a9d594231444870",
+    "reviewer": "site-review-dbfLCsCT6fxqH58W58OGZe3aIi_rz66in0fS67KfK4U",
+    "source_sha256": "8e9a06a08bab420df0a528959aef0b7a67b4f5f77753d3830b9bb03fa1640d27",
+    "target_digest": "cfc0f974f6a8c30831fd63b9937882da3c38c733fc1db67b679bf24093da2659"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Bourin",
+      "Eun-Young Lee"
+    ],
+    "locator": "Section Two, Question Two dot Five, final sentence on printed page five. The paragraph immediately after Corollary Three dot One on printed page six asks the same sharpness question in operator norm.",
+    "path": "README.md",
+    "prior_credit": "Jean-Christophe Bourin and Eun-Young Lee posed the largest-eigenvalue subquestion and proved the operator norm upper bound in the same paper.",
+    "revision": "a146c5e4d2ce098e6bc052425a9d594231444870",
+    "sha256": "8e9a06a08bab420df0a528959aef0b7a67b4f5f77753d3830b9bb03fa1640d27"
+  },
+  "source_digest": "8e9a06a08bab420df0a528959aef0b7a67b4f5f77753d3830b9bb03fa1640d27",
+  "sources": {
+    "README.md": {
+      "sha256": "8e9a06a08bab420df0a528959aef0b7a67b4f5f77753d3830b9bb03fa1640d27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ r ε : ℝ, 0 < r → 0 < ε →\n    ∃ n : ℕ, 1 ≤ n ∧\n      ∃ (center : ℂ) (A B N : Matrix (Fin n) (Fin n) ℂ),\n        let block := Matrix.fromBlocks A N (Matrix.conjTranspose N) B\n        N * Matrix.conjTranspose N = Matrix.conjTranspose N * N ∧\n        (∀ z ∈ spectrum ℂ N, ‖z - center‖ ≤ r) ∧\n        block.PosSemidef ∧\n        ‖A + B‖ + r - ε ≤ ‖block‖\n",
+    "state": "preparing",
+    "target_digest": "cfc0f974f6a8c30831fd63b9937882da3c38c733fc1db67b679bf24093da2659"
+  },
+  "target_id": "proposition"
+}
