@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-063010-DF63-BourinLeeOperatorNormRadiusSharpness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $r>0$ and $\\varepsilon>0$, do there exist a positive integer $n$, a center $c\\in\\mathbb C$, and matrices $A,B,N\\in M_n(\\mathbb C)$ such that $N$ is normal, its spectrum is contained in the closed disc $\\{z\\in\\mathbb C: |z-c|\\le r\\}$, the block matrix\n$$\nM=\\begin{bmatrix} A & N \\\\ N^* & B \\end{bmatrix}\n$$\nis positive semidefinite, and\n$$\n\\|M\\|_\\infty \\ge \\|A+B\\|_\\infty+r-\\varepsilon \\, ?\n$$",
+          "title": "Is the radius term sharp in the Bourin–Lee operator norm bound?",
+          "value": "The question asks whether the additive radius term in the operator norm bound can be approached arbitrarily closely when the off-diagonal block is normal and its spectrum lies in a disc of the prescribed radius."
+        },
+        "zh": {
+          "statement": "任取 $r>0$ 和 $\\varepsilon>0$。是否存在正整数 $n$、圆心 $c\\in\\mathbb C$ 及矩阵 $A,B,N\\in M_n(\\mathbb C)$，使得 $N$ 正规，其谱包含在闭圆盘 $\\{z\\in\\mathbb C: |z-c|\\le r\\}$ 内，分块矩阵\n$$\nM=\\begin{bmatrix} A & N \\\\ N^* & B \\end{bmatrix}\n$$\n半正定，并且满足\n$$\n\\|M\\|_\\infty \\ge \\|A+B\\|_\\infty+r-\\varepsilon \\, ?\n$$",
+          "title": "Bourin–Lee 算子范数上界中的半径项是否尖锐？",
+          "value": "这个问题考察当非对角块正规且谱位于给定半径的圆盘内时，算子范数上界中的半径项能否被任意逼近。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Bourin",
+          "Eun-Young Lee"
+        ],
+        "locator": "Section Two, Question Two dot Five, final sentence on printed page five. The paragraph immediately after Corollary Three dot One on printed page six asks the same sharpness question in operator norm.",
+        "path": "README.md",
+        "prior_credit": "Jean-Christophe Bourin and Eun-Young Lee posed the largest-eigenvalue subquestion and proved the operator norm upper bound in the same paper.",
+        "revision": "a146c5e4d2ce098e6bc052425a9d594231444870",
+        "sha256": "8e9a06a08bab420df0a528959aef0b7a67b4f5f77753d3830b9bb03fa1640d27"
+      },
+      "state": "preparing",
+      "target_digest": "cfc0f974f6a8c30831fd63b9937882da3c38c733fc1db67b679bf24093da2659"
+    }
+  }
 }
